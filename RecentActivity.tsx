@@ -1,4 +1,3 @@
-
 const activities = [
   {
     title: "Account Registration",
