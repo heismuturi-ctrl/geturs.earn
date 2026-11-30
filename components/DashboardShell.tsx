@@ -1,0 +1,13 @@
+import { DashboardShell } from "@/components/DashboardShell";
+export default function Layout({children}:{children:React.ReactNode}) { return <DashboardShell>{children}</DashboardShell>; }
+import { ArrowUpRight, Wallet, Clock3, ChartNoAxesCombined, ListChecks } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
+import Link from "next/link";
+
+export default function DashboardPage() {
+  return <><div className="page-heading"><div><span className="eyebrow">MEMBER OVERVIEW</span><h1>Welcome to your dashboard</h1><p>Manage your account and keep track of your activity.</p></div><span className="status-pill"><i/> Development preview</span></div>
+    <div className="info-banner"><strong>Preview environment</strong><span>These screens use sample interface content only. No real balance, reward or payment is being recorded.</span></div>
+    <div className="stat-grid"><StatCard label="Available balance" value="Not connected" detail="Wallet integration pending" icon={Wallet}/><StatCard label="Pending rewards" value="Not connected" detail="Verification system pending" icon={Clock3}/><StatCard label="Total earned" value="Not connected" detail="Ledger integration pending" icon={ChartNoAxesCombined}/><StatCard label="Activities" value="Coming soon" detail="Activity engine not enabled" icon={ListChecks}/></div>
+    <div className="content-grid"><section className="panel"><div className="panel-heading"><div><h2>Quick actions</h2><p>Shortcuts to your member tools.</p></div></div><div className="quick-grid"><Link href="/dashboard/earn"><ListChecks/><b>Explore activities</b><span>View activity categories</span></Link><Link href="/dashboard/wallet"><Wallet/><b>My wallet</b><span>View wallet information</span></Link><Link href="/dashboard/withdrawals"><ArrowUpRight/><b>Withdrawals</b><span>Review withdrawal information</span></Link><Link href="/dashboard/referrals"><ChartNoAxesCombined/><b>Referrals</b><span>Referral tools and status</span></Link></div></section><section className="panel"><div className="panel-heading"><div><h2>Getting started</h2><p>Your account setup checklist.</p></div></div><div className="check-row"><span className="check-number">1</span><div><b>Complete account registration</b><small>Authentication setup is the next development step.</small></div></div><div className="check-row"><span className="check-number">2</span><div><b>Verify your email</b><small>Email verification will be enabled with Supabase Auth.</small></div></div><div className="check-row"><span className="check-number">3</span><div><b>Review your country settings</b><small>Country and currency preferences will be stored in your profile.</small></div></div></section></div>
+  </>;
+}
