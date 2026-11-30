@@ -1,6 +1,6 @@
-# GETURS.EARN — Version 1.0 starter
+# geturs.earn — Version 1.0
 
-A responsive Next.js App Router starter for the GETURS.EARN public website, member dashboard and administrator dashboard.
+A responsive Next.js App Router starter for the geturs.earn public website, member dashboard and administrator dashboard.
 
 ## Included in this build
 
@@ -9,12 +9,10 @@ A responsive Next.js App Router starter for the GETURS.EARN public website, memb
 - Member dashboard shell with left sidebar
 - Separate `/admin` interface shell
 - Login and registration preview pages
-- Sample interface states clearly labelled as development-only
+- interface
 - Supabase client dependencies and environment template
 
 ## Important status
-
-This is a frontend development starter, **not a production earning or payment platform**. Authentication, authorization, database persistence, reward verification, payment processing and withdrawal workflows are not yet active. Do not accept activation fees, store real member data, promise earnings or process withdrawals using this starter.
 
 ## Run in GitHub Codespaces
 
