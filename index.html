@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="geturs.earn — Explore earning opportunities, referral rewards and a Kenyan shilling earnings planner.">
+  <title>geturs.earn | Your Earning Workspace</title>
+  <style>
+    :root {
+      --navy: #10213e;
+      --blue: #245be8;
+      --pale: #f3f6fc;
+      --text: #202b3c;
+      --muted: #68758a;
+      --border: #e1e7f0;
+      --green: #16845b;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--pale);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .top-note {
+      padding: 9px 16px;
+      background: #e9efff;
+      color: #183d9b;
+      text-align: center;
+      font-size: 13px;
+    }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1160px;
+      margin: auto;
+      padding: 15px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--blue); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 17px;
+      font-size: 13px;
+      color: #4b5870;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .button {
+      display: inline-block;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 17px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .button.secondary {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    main { max-width: 1160px; margin: auto; padding: 28px 22px 60px; }
+    .hero {
+      background: linear-gradient(125deg, #10213e, #245be8);
+      border-radius: 23px;
+      padding: 44px;
+      color: white;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      align-items: center;
+      gap: 28px;
+      overflow: hidden;
+    }
+    .eyebrow {
+      display: inline-block;
+      border: 1px solid #ffffff55;
+      background: #ffffff16;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 53px);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      margin: 18px 0;
+    }
+    .hero p { color: #e1eaff; max-width: 610px; }
+    .hero-card {
+      padding: 24px;
+      background: #ffffff13;
+      border: 1px solid #ffffff40;
+      border-radius: 18px;
+    }
+    .hero-card strong { display: block; font-size: 28px; margin: 8px 0; }
+    .hero-card small { color: #dbe5ff; }
+    section { margin-top: 35px; scroll-margin-top: 90px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 0; color: var(--navy); font-size: 26px; letter-spacing: -.5px; }
+    .sub { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      min-width: 0;
+    }
+    .card h3 { margin: 9px 0 5px; font-size: 17px; color: var(--navy); }
+    .card p { margin: 5px 0 15px; color: var(--muted); font-size: 13px; }
+    .emoji {
+      width: 43px; height: 43px; border-radius: 12px;
+      display: grid; place-items: center; background: #edf2ff; font-size: 22px;
+    }
+    .reward { color: var(--green); font-size: 15px; font-weight: 800; }
+    .input-label { display: block; font-size: 12px; color: #4f5e73; margin: 13px 0 5px; }
+    input[type="number"] {
+      width: 100%; padding: 10px 11px; border: 1px solid #d8dfeb;
+      border-radius: 9px; background: #fff; color: var(--text);
+    }
+    .planner {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 13px;
+      margin-bottom: 17px;
+    }
+    .stat {
+      padding: 20px; background: white; border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .stat span { display: block; color: var(--muted); font-size: 13px; }
+    .stat strong { display: block; margin-top: 6px; color: var(--navy); font-size: 25px; }
+    .notice {
+      border-radius: 12px; background: #fff7e6; border: 1px solid #f3dfae;
+      padding: 14px 16px; color: #755315; font-size: 13px;
+    }
+    .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .badge-card { background: white; border: 1px solid var(--border); padding: 18px; border-radius: 14px; }
+    .badge-card strong { display: block; color: var(--navy); font-size: 18px; }
+    .badge-card span { color: var(--muted); font-size: 13px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%; background: #e9efff;
+      color: var(--blue); display: grid; place-items: center; font-weight: 800;
+    }
+    .footer {
+      background: var(--navy); color: white; padding: 30px 22px;
+    }
+    .footer-inner {
+      max-width: 1160px; margin: auto; display: flex;
+      justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .footer p, .footer a { color: #d1dbed; font-size: 13px; }
+    .footer-links { display: flex; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; padding: 30px 24px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      main { padding: 18px 13px 40px; }
+      .grid, .planner, .steps { grid-template-columns: 1fr; }
+      .badges { grid-template-columns: repeat(2, 1fr); }
+      h2 { font-size: 23px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">
+    Preview website only — accounts, rewards, payments and withdrawals are not active.
+  </div>
+
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home">geturs<span>.earn</span></a>
+      <div class="nav-links">
+        <a href="#opportunities">Opportunities</a>
+        <a href="#planner">Earnings planner</a>
+        <a href="#badges">Referral badges</a>
+        <a href="#withdrawals">Withdrawals</a>
+        <a href="#terms">Terms</a>
+        <a href="#support">Support</a>
+        <a class="button" href="#status">Coming later</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="margin-top:0">
+      <div>
+        <span class="eyebrow">KENYA EARNING WORKSPACE</span>
+        <h1>Explore opportunities.<br>Plan your next move.</h1>
+        <p>
+          Welcome to geturs.earn. Explore planned activities, calculate
+          illustrative rewards in Kenyan shillings and learn how the platform
+          is intended to work.
+        </p>
+        <a class="button" href="#opportunities">Explore opportunities</a>
+        <a class="button secondary" href="#planner">Try earnings planner</a>
+      </div>
+      <div class="hero-card">
+        <small>GETURS.EARN STATUS</small>
+        <strong>Guest preview</strong>
+        <p>No account is needed to explore this demonstration.</p>
+        <small>All amounts shown are hypothetical, not guaranteed earnings.</small>
+      </div>
+    </section>
+
+    <section id="opportunities">
+      <div class="section-head">
+        <div>
+          <h2>Earning opportunities</h2>
+          <p class="sub">Explore eight planned activities and enter hypothetical quantities.</p>
+        </div>
+        <span class="sub">Currency: KES</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="emoji">🤝</div>
+          <h3>Affiliate referrals</h3>
+          <div class="reward">KES 50 per eligible referral</div>
+          <p>Draft plan: KES 25 is allocated to the platform, not the member. Maximum 20 referrals daily.</p>
+          <label class="input-label" for="referrals">Hypothetical referrals per day</label>
+          <input id="referrals" type="number" min="0" max="20" value="0">
+        </article>
+
+        <article class="card">
+          <div class="emoji">📱</div>
+          <h3>Social status or story</h3>
+          <div class="reward">KES 200 per qualifying submission</div>
+          <p>Draft criteria: at least 200 views and 120 likes. One submission daily. Genuine engagement and platform rules must be respected.</p>
+          <label class="input-label" for="stories">Hypothetical submissions per day</label>
+          <input id="stories" type="number" min="0" max="1" value="0">
+        </article>
+
+        <article class="card">
+          <div class="emoji">📝</div>
+          <h3>Surveys and tasks</h3>
+          <div class="reward">KES 50 per five completions</div>
+          <p>Planned rewards require eligible, verified work. Automated or AI-generated task content may be disqualified under the draft rules.</p>
+          <label class="input-label" for="tasks">Hypothetical completions per day</label>
+          <input id="tasks" type="number" min="0" value="0">
+        </article>
+
+        <article class="card">
+          <div class="emoji">♟️</div>
+          <h3>Competitive games</h3>
+          <div class="reward">KES 100 per eligible win</div>
+          <p>Planned games include chess, draughts/checkers and eFootball. Eligibility and competition rules need confirmation.</p>
+          <label class="input-label" for="wins">Hypothetical wins per week</label>
+          <input id="wins" type="number" min="0" value="0">
+        </article>
+
+        <article class="card">
+          <div class="emoji">🎬</div>
+          <h3>TikTok videos</h3>
+          <div class="reward">KES 20 per eligible video</div>
+          <p>Draft limit: two videos per day. Any future program must follow platform rules and genuine-content requirements.</p>
+          <label class="input-label" for="tiktok">Hypothetical videos per day</label>
+          <input id="tiktok" type="number" min="0" max="2" value="0">
+        </article>
+
+        <article class="card">
+          <div class="emoji">🎧</div>
+          <h3>Spotify music reviews</h3>
+          <div class="reward">KES 100 per five reviews</div>
+          <p>Draft plan: review five new Kenyan artists weekly. Paid listening or artificial engagement must not be used to manipulate streaming activity.</p>
+          <label class="input-label" for="spotify">Hypothetical reviews per week</label>
+          <input id="spotify" type="number" min="0" value="0">
+        </article>
+
+        <article class="card">
+          <div class="emoji">▶️</div>
+          <h3>YouTube content</h3>
+          <div class="reward">KES 20 per eligible video</div>
+          <p>Draft limit: two five-minute videos daily. Proposed themes include peace, relationships, mental health and teenage experiences.</p>
+          <label class="input-label" for="youtube">Hypothetical videos per day</label>
+          <input id="youtube" type="number" min="0" max="2" value="0">
+        </article>
+
+        <article class="card">
+          <div class="emoji">💬</div>
+          <h3>Conversation service</h3>
+          <div class="reward">Proposed KES 150 per hour</div>
+          <p>Any future service requires clear consent, privacy, age safeguards, boundaries and safety procedures before launch.</p>
+          <label class="input-label" for="chat">Hypothetical hours per day</label>
+          <input id="chat" type="number" min="0" max="1" value="0">
+        </article>
+      </div>
+    </section>
+
+    <section id="planner">
+      <div class="section-head">
+        <div>
+          <h2>Earnings planner</h2>
+          <p class="sub">A calculator for planning only. These estimates are not a promise of payment.</p>
+        </div>
+        <button class="button secondary" id="reset" type="button">Reset plan</button>
+      </div>
+      <div class="planner">
+        <div class="stat">
+          <span>Illustrative daily potential</span>
+          <strong id="daily">KES 0</strong>
+        </div>
+        <div class="stat">
+          <span>Illustrative weekly potential</span>
+          <strong id="weekly">KES 0</strong>
+        </div>
+        <div class="stat">
+          <span>Progress toward planned KES 900</span>
+          <strong id="progress">0%</strong>
+        </div>
+      </div>
+      <div class="notice" id="planner-note">
+        Add hypothetical activities above to start your plan. Weekly estimates repeat daily inputs for seven days and add weekly activities once. Referral payouts to other recipients and badge rewards are excluded.
+      </div>
+    </section>
+
+    <section id="badges">
+      <div class="section-head">
+        <div>
+          <h2>Referral badges</h2>
+          <p class="sub">These are draft targets only. No badges or rewards are issued by this preview.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <label class="input-label" for="badgeCount">Enter a hypothetical eligible referral count</label>
+        <input id="badgeCount" type="number" min="0" value="0">
+        <p id="badgeStatus" aria-live="polite">No badge target reached.</p>
+      </div>
+      <div class="badges">
+        <div class="badge-card">🥉 <strong>Bronze</strong><span>10 referrals · KES 100</span></div>
+        <div class="badge-card">🥈 <strong>Silver</strong><span>40 referrals · KES 400</span></div>
+        <div class="badge-card">🥇 <strong>Gold</strong><span>80 referrals · KES 800</span></div>
+        <div class="badge-card">💎 <strong>Diamond</strong><span>100 referrals · KES 1,500</span></div>
+      </div>
+    </section>
+
+    <section id="withdrawals">
+      <div class="section-head">
+        <div>
+          <h2>Withdrawal guide</h2>
+          <p class="sub">The withdrawal feature is not available yet.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Submit a request</h3>
+          <p>In a future version, eligible members would submit a withdrawal request after the rules and account checks are confirmed.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Review and decision</h3>
+          <p>A future review process would approve or reject requests using published eligibility rules.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Payment status</h3>
+          <p>Planned minimum: KES 900. Planned fee: KES 30. M-Pesa disbursement within 48 hours is a target, not a guarantee.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms">
+      <div class="section-head">
+        <div>
+          <h2>Terms and notices</h2>
+          <p class="sub">Draft terms pending legal and operational review.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Registration and eligibility</h3>
+        <p>Registration is not open. The proposed registration fee is KES 75. A future registration process may request legal names, phone number, username, active email and password, with one account per phone number and email address.</p>
+        <h3>Fair use and third parties</h3>
+        <p>Draft rules restrict copying platform content. Third-party links are not endorsements; third-party services have their own terms and policies. Any future task must comply with the relevant platform's rules.</p>
+        <h3>Privacy and cookies</h3>
+        <p>The draft proposes analytics and affiliate-tracking cookies. A clear privacy notice, lawful data handling, and appropriate cookie choices must be implemented before collecting personal information.</p>
+        <h3>Rewards and payments</h3>
+        <p>All rewards and thresholds on this preview are proposed, illustrative and subject to verification, final rules, and operational readiness. No earnings or payout is currently available through this website.</p>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="section-head">
+        <div>
+          <h2>Support and status</h2>
+          <p class="sub">Support channels are being set up.</p>
+        </div>
+      </div>
+      <div class="card" id="status">
+        <h3>We're preparing geturs.earn</h3>
+        <p>No support email, WhatsApp service, registration, or withdrawal system is live yet. We will add verified support details when they are ready.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="#home" style="color:white">geturs<span>.earn</span></a>
+        <p>Explore opportunities. Plan responsibly.</p>
+        <p>© 2026 geturs.earn. Preview version.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#opportunities">Opportunities</a>
+        <a href="#terms">Terms & notices</a>
+        <a href="#support">Support & status</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ids = [
+      "referrals", "stories", "tasks", "wins",
+      "tiktok", "spotify", "youtube", "chat"
+    ];
+
+    function amount(id) {
+      const field = document.getElementById(id);
+      let value = Math.max(0, Number(field.value) || 0);
+      if (field.max !== "" && value > Number(field.max)) {
+        value = Number(field.max);
+        field.value = value;
+      }
+      return value;
+    }
+
+    function calculate() {
+      const referrals = amount("referrals");
+      const stories = amount("stories");
+      const tasks = amount("tasks");
+      const wins = amount("wins");
+      const tiktok = amount("tiktok");
+      const spotify = amount("spotify");
+      const youtube = amount("youtube");
+      const chat = amount("chat");
+
+      const daily =
+        referrals * 50 +
+        stories * 200 +
+        Math.floor(tasks / 5) * 50 +
+        tiktok * 20 +
+        youtube * 20 +
+        chat * 150;
+
+      const weekly =
+        daily * 7 +
+        wins * 100 +
+        Math.floor(spotify / 5) * 100;
+
+      document.getElementById("daily").textContent =
+        "KES " + daily.toLocaleString("en-KE");
+      document.getElementById("weekly").textContent =
+        "KES " + weekly.toLocaleString("en-KE");
+
+      const pct = Math.min(100, Math.round((daily / 900) * 100));
+      document.getElementById("progress").textContent = pct + "%";
+      document.getElementById("planner-note").textContent =
+        daily >= 900
+          ? "Your illustrative daily total reaches the planned KES 900 threshold. This is a calculation only and does not mean money has been earned or can be withdrawn."
+          : "Your illustrative daily total is KES " +
+            (900 - daily).toLocaleString("en-KE") +
+            " below the planned KES 900 threshold. This is a calculation only, not a real balance.";
+
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const field = document.getElementById("badgeCount");
+      const count = Math.max(0, Number(field.value) || 0);
+      let status = "No badge target reached.";
+      if (count >= 100) status = "Diamond target reached in this hypothetical example.";
+      else if (count >= 80) status = "Gold target reached in this hypothetical example.";
+      else if (count >= 40) status = "Silver target reached in this hypothetical example.";
+      else if (count >= 10) status = "Bronze target reached in this hypothetical example.";
+      document.getElementById("badgeStatus").textContent = status;
+    }
+
+    ids.forEach(id => {
+      document.getElementById(id).addEventListener("input", calculate);
+    });
+    document.getElementById("badgeCount").addEventListener("input", updateBadge);
+    document.getElementById("reset").addEventListener("click", () => {
+      ids.forEach(id => document.getElementById(id).value = 0);
+      document.getElementById("badgeCount").value = 0;
+      calculate();
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
